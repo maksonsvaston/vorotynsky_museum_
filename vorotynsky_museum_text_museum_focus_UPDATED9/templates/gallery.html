@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Галерея изображений — Михаил Иванович Воротынский - историческое наследие{% endblock %}
+
+{% block content %}
+<article class="article">
+  <div class="breadcrumb"><a href="{{ url_for('about') }}">Главная</a> / Галерея изображений</div>
+
+  <h1 class="h1">Галерея изображений</h1>
+  <p class="lead">
+    Небольшая подборка фотографий из школьного музея: стенды, витрины и материалы по теме
+    Михаила Ивановича Воротынского. Полный альбом доступен по ссылке ниже.
+  </p>
+
+  <p>
+    <a href="https://drive.google.com/file/d/1HNq5SmZDa8XVbtFQTbqQb6d93b1aZ2_B/view?usp=drive_link" target="_blank" rel="noopener">Открыть полный фотоальбом на Google Диске</a>
+    <span class="muted">(откроется в новой вкладке)</span>
+  </p>
+
+  <div class="gallery">
+    <figure class="imgcard">
+      <img src="{{ url_for('static', filename='images/museum/gallery_01.jpg') }}?v=relief1" alt="Барельеф: М. И. Воротынский и воеводы" loading="lazy" />
+    </figure>
+    <figure class="imgcard">
+      <img src="{{ url_for('static', filename='images/museum/photo_07.jpg') }}" alt="Подборка книг из экспозиции музея" loading="lazy" />
+    </figure>
+  </div>
+
+  <p class="p">Нажмите на любую фотографию, чтобы открыть её крупно.</p>
+</article>
+{% endblock %}

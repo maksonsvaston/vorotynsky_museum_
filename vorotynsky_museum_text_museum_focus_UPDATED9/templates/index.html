@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}История рода Воротынских — Михаил Иванович Воротынский - историческое наследие{% endblock %}
+
+{% block content %}
+<article class="article">
+  <div class="breadcrumb"><a href="{{ url_for('about') }}">Главная</a> / История рода Воротынских</div>
+
+  <header class="hero">
+    <div class="hero__text">
+      <h1 class="hero__title">История рода Воротынских</h1>
+      <p class="hero__lead">
+        В экспозиции музея рассказ о Михаиле Ивановиче начинается с его семьи:
+        <strong>кто такие Воротынские</strong>, откуда они происходят и почему именно их представители
+        оказались среди военных и государственных деятелей XVI века.
+      </p>
+      <p>
+        На стендах показаны родственные связи, география Верховых княжеств и упоминания рода в источниках.
+        Такой «вход в тему» помогает понять, как складывалась судьба князей Воротынских и в какой исторической среде
+        вырос будущий воевода.
+      </p>
+    </div>
+  </header>
+
+  <h2 class="h2">Коротко о происхождении</h2>
+  <p class="p">
+    Воротынские — княжеский род, связанный с верховскими князьями (ветви Рюриковичей).
+    На рубеже Средневековья и Нового времени их владения и служба оказались на важном направлении —
+    там, где решались вопросы обороны и управления пограничными территориями.
+    Именно поэтому в документах XVI века Воротынские часто упоминаются как воеводы и управленцы,
+    отвечавшие за безопасность и порядок.
+  </p>
+
+  <h2 class="h2">Иллюстрации</h2>
+
+    <div class="gallery">
+    <figure class="imgcard">
+      <img src="{{ url_for('static', filename='images/museum/photo_10.jpg') }}" alt="Стенд музея: Кирилло-Белозерский монастырь и род Воротынских" loading="lazy" />
+    </figure>
+    <figure class="imgcard">
+      <img src="{{ url_for('static', filename='images/museum/photo_11.jpg') }}" alt="Стенд музея: монастыри и вклад рода Воротынских" loading="lazy" />
+    </figure>
+    <figure class="imgcard">
+      <a href="{{ url_for('static', filename='images/museum/genealogy.jpg') }}" target="_blank" rel="noopener" style="display:block">
+        <img src="{{ url_for('static', filename='images/museum/genealogy.jpg') }}" alt="Стенд «Родословная князей Воротынских»" loading="lazy" />
+      </a>
+    </figure>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Памятники — Михаил Иванович Воротынский - историческое наследие{% endblock %}
+
+{% block content %}
+<article class="article">
+  <div class="breadcrumb"><a href="{{ url_for('about') }}">Главная</a> / Памятники</div>
+
+  <h1 class="h1">Памятники</h1>
+  <p class="lead">
+    В школьной экспозиции мы показываем не только события XVI века, но и то,
+    как память о Михаиле Ивановиче Воротынском сохранялась в культуре:
+    в памятниках, барельефах, художественных образах и музейных проектах.
+  </p>
+
+  <p class="p">
+    Такие материалы помогают «связать времена»: увидеть, как потомки вспоминали исторических деятелей,
+    где можно встретить их изображения и почему общественная память важна для понимания истории.
+    Ниже — примеры фотографий и репродукций, которые представлены в школьном музее.
+  </p>
+
+  <h2 class="h2" id="gallery">Галерея</h2>
+    <div class="gallery">
+    <figure class="imgcard">
+      <img src="{{ url_for('static', filename='images/museum/photo_01.jpg') }}" alt="Памятник «Тысячелетие России» и изображение М. И. Воротынского (стенд)" loading="lazy" />
+    </figure>
+    <figure class="imgcard">
+      <img src="{{ url_for('static', filename='images/museum/photo_03.jpg') }}" alt="Барельеф с М. И. Воротынским (репродукция на стенде)" loading="lazy" />
+    </figure>
+    <figure class="imgcard">
+      <img src="{{ url_for('static', filename='images/museum/photo_08.jpg') }}" alt="Памятник князьям Воротынским (фото со стенда)" loading="lazy" />
+    </figure>
+  </div>
+</article>
+{% endblock %}

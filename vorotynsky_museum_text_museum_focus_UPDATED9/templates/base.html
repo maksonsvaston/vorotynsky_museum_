@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Михаил Иванович Воротынский - историческое наследие{% endblock %}</title>
+  <!-- v=20260301-7: чтобы браузер точно не использовал старый кэш CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20260301-7" />
+</head>
+<body>
+
+  <header class="sitehead">
+    <div class="container sitehead__inner">
+      <a class="sitehead__brand" href="{{ url_for('about') }}">
+        <span class="sitehead__name">
+          <span class="sitehead__title">Михаил Иванович Воротынский - историческое наследие</span>
+          <span class="sitehead__subtitle">Виртуальная экспозиция музея • Школа №1 п. Воротынск</span>
+        </span>
+      </a>
+
+      <div class="sitehead__meta" aria-label="Теги проекта">
+        <span class="chip">Музей</span>
+        <span class="chip">п. Воротынск</span>
+        <span class="chip">XVI век</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page">
+    <aside class="sidebar" aria-label="Меню по разделам">
+      <!-- Мини-баннер вместо надписи «Меню» -->
+      <div class="sidebanner" aria-label="Виртуальная экспозиция о М. И. Воротынском">
+        <div class="sidebanner__icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="36" height="36" focusable="false">
+            <!-- Иконка «книга/экспозиция» в цвете сайта (currentColor) -->
+            <path d="M12 20c7-3 15-1 20 3v30c-5-4-13-6-20-3V20Z" fill="currentColor" opacity=".14"/>
+            <path d="M52 20c-7-3-15-1-20 3v30c5-4 13-6 20-3V20Z" fill="currentColor" opacity=".14"/>
+            <path d="M12 20c7-3 15-1 20 3 5-4 13-6 20-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".95"/>
+            <path d="M12 50c7-3 15-1 20 3 5-4 13-6 20-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".95"/>
+            <path d="M32 23v30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+            <path d="M18 28h10M18 34h10M36 28h10M36 34h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".70"/>
+            <path d="M30 18h4v16l-2-2-2 2V18Z" fill="currentColor" opacity=".22"/>
+          </svg>
+        </div>
+        <div class="sidebanner__text">
+          <div class="sidebanner__kicker">Виртуальная экспозиция</div>
+          <div class="sidebanner__title">М. И. Воротынский</div>
+          <div class="sidebanner__sub">Школа №1 • п. Воротынск • XVI век</div>
+        </div>
+      </div>
+
+      <nav class="sidemenu" aria-label="Разделы сайта">
+        {% set ep = request.endpoint %}
+        <ul class="sidelist">
+          <li><a href="{{ url_for('about') }}" class="{% if ep == 'about' %}is-active{% endif %}" {% if ep == 'about' %}aria-current="page"{% endif %}>О проекте</a></li>
+          <li><a href="{{ url_for('dynasty') }}" class="{% if ep == 'dynasty' %}is-active{% endif %}" {% if ep == 'dynasty' %}aria-current="page"{% endif %}>История рода Воротынских</a></li>
+          <li><a href="{{ url_for('service') }}" class="{% if ep == 'service' %}is-active{% endif %}" {% if ep == 'service' %}aria-current="page"{% endif %}>На службе Отечеству</a></li>
+          <li><a href="{{ url_for('kaluga') }}" class="{% if ep == 'kaluga' %}is-active{% endif %}" {% if ep == 'kaluga' %}aria-current="page"{% endif %}>Князь Воротынский и земля Калужская</a></li>
+          <li><a href="{{ url_for('books') }}" class="{% if ep == 'books' %}is-active{% endif %}" {% if ep == 'books' %}aria-current="page"{% endif %}>Книги о Воротынском</a></li>
+          <li><a href="{{ url_for('monuments') }}" class="{% if ep == 'monuments' %}is-active{% endif %}" {% if ep == 'monuments' %}aria-current="page"{% endif %}>Памятники</a></li>
+          <li><a href="{{ url_for('gallery') }}" class="{% if ep == 'gallery' %}is-active{% endif %}" {% if ep == 'gallery' %}aria-current="page"{% endif %}>Галерея изображений</a></li>
+        </ul>
+      </nav>
+
+      <!-- Блок-ссылка на официальный сайт школы (внизу левого меню) -->
+      <div class="sideblock sideblock--school" aria-label="Ссылка на сайт школы №1 п. Воротынск">
+        <div class="sideblock__title">Наша школа №1</div>
+        <a class="schoollink" href="https://shkola1vorotynsk-r40.gosweb.gosuslugi.ru/" target="_blank" rel="noopener">
+          <img class="schoollink__emblem" src="{{ url_for('static', filename='images/brand/vorotynsk_coa.png') }}" alt="Герб Воротынска" loading="lazy" />
+          <span class="schoollink__text">
+            <span class="schoollink__name">Официальный сайт школы</span>
+            <span class="schoollink__hint">Откроется в новой вкладке</span>
+          </span>
+          <span class="schoollink__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- Единая рамка вокруг всего содержимого (текст + изображения) на каждой странице -->
+      <div class="contentframe">
+        <!-- Вторая (внутренняя) рамка — чуть меньше основной -->
+        <div class="contentframe__inner">
+          {% block content %}{% endblock %}
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© Михаил Иванович Воротынский - историческое наследие</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox: клик по любой фотографии открывает её почти на весь экран -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Просмотр изображения">
+    <button type="button" class="lightbox__close" aria-label="Закрыть">×</button>
+    <img class="lightbox__img" alt="" />
+    <div class="lightbox__caption" aria-live="polite"></div>
+  </div>
+
+  <script>
+    (function () {
+      const lb = document.getElementById('lightbox');
+      if (!lb) return;
+
+      const lbImg = lb.querySelector('.lightbox__img');
+      const lbCaption = lb.querySelector('.lightbox__caption');
+      const closeBtn = lb.querySelector('.lightbox__close');
+
+      function openLightbox(src, alt, caption) {
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+        lbCaption.textContent = caption || '';
+        lb.classList.add('is-open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('is-open');
+        lb.setAttribute('aria-hidden', 'true');
+        lbImg.src = '';
+        lbCaption.textContent = '';
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', function (e) {
+        const img = e.target.closest('.content img');
+        if (!img) return;
+        if (img.closest('#lightbox')) return;
+
+        // Если картинка лежит внутри ссылки — не переходим по ссылке.
+        const parentLink = img.closest('a');
+        if (parentLink) e.preventDefault();
+
+        const src = img.getAttribute('data-full') || img.currentSrc || img.src;
+        if (!src) return;
+
+        const fig = img.closest('figure');
+        const cap = (img.getAttribute('data-caption') || (fig ? (fig.querySelector('figcaption')?.textContent || '') : '')).trim();
+        openLightbox(src, img.alt || '', cap);
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLightbox();
+      });
+    })();
+  </script>
+
+</body>
+</html>
